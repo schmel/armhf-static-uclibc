@@ -81,7 +81,7 @@ send_video_folders() {
             curl -s -k -F video=@"$FULL_MP4" \
                 "https://api.telegram.org/bot${token}/sendVideo?chat_id=${channel}" >/dev/null 2>&1
         fi
-        echo "$base" > "$sent_state"
+        echo "$base" >> "$sent_state"
         rm -f "$FULL_MEDIA" "$FULL_MP4"
         sleep 30
     done
